@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IntelliSec Consulting — AI Efficiency for Small Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #141417;
+    --bg2:      #1a1a1f;
+    --bg3:      #1f1f26;
+    --card:     #1e1f26;
+    --card2:    #23242e;
+    --border:   #2d2e3a;
+    --border2:  #363748;
+
+    --mint:     #5eead4;
+    --mint-dim: #2dd4bf;
+    --mint-glow:rgba(94,234,212,0.12);
+    --mint-soft:rgba(94,234,212,0.06);
+
+    --coral:    #fb7185;
+    --sky:      #7dd3fc;
+
+    --text:     #e2e4f0;
+    --text-dim: #8b8fa8;
+    --text-muted: #4a4c60;
+
+    --radius: 12px;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    height: 62px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    background: rgba(20,20,23,0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 0.65rem;
+    text-decoration: none;
+  }
+
+  .logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
+
+  .logo-wordmark {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 1rem; letter-spacing: -0.02em;
+    color: var(--text); line-height: 1.1;
+  }
+  .logo-wordmark span { color: var(--mint); }
+
+  .logo-tagline {
+    font-family: var(--mono); font-size: 0.58rem;
+    color: var(--text-muted); letter-spacing: 0.1em;
+    display: block; margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--text-dim); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--mint) !important; color: #0a1512 !important;
+    padding: 0.45rem 1.1rem; border-radius: 8px;
+    font-weight: 600 !important; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--mint-dim) !important; }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; padding-top: 62px; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: calc(100vh - 62px);
+    padding: 5rem 2rem 7rem;
+  }
+
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+  .blob-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(94,234,212,0.07), transparent 70%); top: -100px; left: -80px; }
+  .blob-2 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(251,113,133,0.055), transparent 70%); bottom: 0; right: 0; }
+  .blob-3 { width: 320px; height: 320px; background: radial-gradient(circle, rgba(125,211,252,0.05), transparent 70%); top: 40%; left: 42%; }
+
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 28px 28px; opacity: 0.45;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 10%, transparent 85%);
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    text-align: center; max-width: 800px;
+    animation: riseIn 0.7s ease both;
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.71rem;
+    color: var(--mint);
+    background: var(--mint-soft);
+    border: 1px solid rgba(94,234,212,0.22);
+    padding: 0.3rem 0.9rem; border-radius: 100px;
+    margin-bottom: 1.8rem; letter-spacing: 0.06em;
+    animation: riseIn 0.7s 0.1s ease both;
+  }
+
+  .chip-dot {
+    width: 6px; height: 6px; background: var(--mint); border-radius: 50%;
+    animation: chipGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes chipGlow {
+    0%,100% { box-shadow: 0 0 4px var(--mint); opacity: 1; }
+    50%      { box-shadow: 0 0 10px var(--mint); opacity: 0.45; }
+  }
+
+  .hero h1 {
+    font-family: var(--sans); font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+    margin-bottom: 1.4rem;
+    animation: riseIn 0.7s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(130deg, var(--mint) 0%, var(--sky) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.08rem; color: var(--text-dim); font-weight: 400;
+    max-width: 530px; margin: 0 auto 2.5rem;
+    animation: riseIn 0.7s 0.22s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap;
+    animation: riseIn 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: var(--sans); font-weight: 600; font-size: 0.9rem;
+    color: #0a1512; background: var(--mint);
+    padding: 0.7rem 1.7rem; border-radius: 9px; border: none;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 22px rgba(94,234,212,0.2);
+  }
+  .btn-primary:hover { background: var(--mint-dim); transform: translateY(-1px); box-shadow: 0 0 34px rgba(94,234,212,0.3); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: var(--sans); font-weight: 500; font-size: 0.9rem;
+    color: var(--text-dim); background: transparent;
+    border: 1px solid var(--border2);
+    padding: 0.7rem 1.7rem; border-radius: 9px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--mint); color: var(--mint); background: var(--mint-soft); }
+
+  .hero-term {
+    margin: 4rem auto 0; max-width: 600px;
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 44px rgba(0,0,0,0.35);
+    animation: riseIn 0.7s 0.4s ease both;
+  }
+
+  .term-bar {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.65rem 1rem;
+    background: var(--bg3); border-bottom: 1px solid var(--border);
+  }
+  .tdot { width: 10px; height: 10px; border-radius: 50%; }
+  .tdot.r { background: #ff5f57; } .tdot.y { background: #febc2e; } .tdot.g { background: #28c840; }
+  .term-title { margin-left: 0.4rem; font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); }
+
+  .term-body {
+    padding: 1.2rem 1.5rem; font-family: var(--mono); font-size: 0.79rem;
+    line-height: 1.95; text-align: left;
+  }
+  .tp  { color: var(--mint); }
+  .tc  { color: var(--text); }
+  .tok { color: #86efac; padding-left: 0.15rem; }
+  .td  { color: var(--text-muted); padding-left: 0.15rem; }
+  .cursor { display: inline-block; width: 7px; height: 13px; background: var(--mint); vertical-align: middle; animation: blink 1.1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── SECTION ── */
+  .section { max-width: 1080px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.8rem; }
+  h2 { font-family: var(--sans); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 0.9rem; }
+  h2 em { font-style: normal; background: linear-gradient(130deg, var(--mint) 0%, var(--sky) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-desc { color: var(--text-dim); font-size: 1.02rem; max-width: 520px; margin-bottom: 3rem; }
+  hr.sep { border: none; border-top: 1px solid var(--border); margin: 0 2rem; }
+
+  /* ── CARDS ── */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.2rem; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.75rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.22); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--mint), var(--sky)); opacity: 0; transition: opacity 0.3s; }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--bg3); border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 1.2rem; }
+  .card h3 { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+  .card p { font-size: 0.87rem; color: var(--text-dim); line-height: 1.7; }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.2rem; align-items: start; }
+
+  .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; position: relative; }
+  .p-card.featured { border-color: rgba(94,234,212,0.35); background: linear-gradient(160deg, var(--card) 60%, rgba(94,234,212,0.04) 100%); box-shadow: 0 0 44px rgba(94,234,212,0.07); }
+
+  .p-pill { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 0.64rem; font-weight: 600; background: var(--mint); color: #0a1512; padding: 0.2rem 0.85rem; border-radius: 100px; white-space: nowrap; letter-spacing: 0.08em; }
+  .p-tier { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--mint); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .p-price { font-family: var(--sans); font-size: 2.6rem; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 0.25rem; }
+  .p-price sup { font-size: 1.1rem; vertical-align: super; color: var(--text-dim); font-weight: 500; }
+  .p-freq { font-family: var(--mono); font-size: 0.73rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .p-desc { font-size: 0.87rem; color: var(--text-dim); line-height: 1.65; margin-bottom: 1.5rem; }
+  .p-list { list-style: none; margin-bottom: 2rem; }
+  .p-list li { font-size: 0.84rem; color: var(--text-dim); padding: 0.42rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 0.6rem; }
+  .p-list li::before { content: '✦'; color: var(--mint); font-size: 0.6rem; flex-shrink: 0; margin-top: 0.22rem; }
+
+  .guarantee { margin-top: 3rem; background: linear-gradient(135deg, rgba(94,234,212,0.05), rgba(125,211,252,0.05)); border: 1px solid rgba(94,234,212,0.18); border-radius: var(--radius); padding: 1.6rem 2rem; text-align: center; }
+  .guarantee strong { display: block; font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .guarantee p { font-size: 0.87rem; color: var(--text-dim); }
+
+  /* ── ABOUT ── */
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  @media (max-width: 680px) { .about-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; text-align: center; }
+  .stat-box .num { font-family: var(--sans); font-size: 1.9rem; font-weight: 700; background: linear-gradient(130deg, var(--mint), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; margin-bottom: 0.2rem; }
+  .stat-box .lbl { font-family: var(--mono); font-size: 0.67rem; color: var(--text-muted); letter-spacing: 0.07em; }
+
+  .code-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .code-bar { background: var(--bg3); border-bottom: 1px solid var(--border); padding: 0.6rem 1rem; font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); }
+  .code-body { padding: 1.4rem 1.5rem; font-family: var(--mono); font-size: 0.79rem; line-height: 2; }
+  .kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; } .nc { color: #f78c6c; } .cm { color: #3a3d56; font-style: italic; } .gr { color: var(--mint); }
+
+  /* ── CONTACT ── */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+  @media (max-width: 680px) { .contact-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .c-info { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.6rem; }
+  .c-icon { width: 40px; height: 40px; flex-shrink: 0; background: var(--card); border: 1px solid var(--border); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .c-info h4 { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .c-info p { font-size: 0.9rem; color: var(--text-dim); }
+
+  .form-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; }
+  .fg { margin-bottom: 1.1rem; }
+  label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 0.4rem; }
+  input, select, textarea { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: 7px; padding: 0.65rem 0.9rem; color: var(--text); font-family: var(--sans); font-size: 0.9rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(94,234,212,0.1); }
+  textarea { resize: vertical; min-height: 110px; }
+  select option { background: var(--bg3); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── LEGAL ── */
+  .legal-wrap { max-width: 700px; margin: 0 auto; padding: 5rem 2rem; }
+  .legal-date { font-family: var(--mono); font-size: 0.71rem; color: var(--text-muted); margin-bottom: 3rem; }
+  .legal-wrap h3 { font-family: var(--mono); font-size: 0.85rem; color: var(--mint); margin: 2rem 0 0.6rem; letter-spacing: 0.03em; }
+  .legal-wrap p, .legal-wrap li { font-size: 0.9rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 0.7rem; }
+  .legal-wrap ul { padding-left: 1.3rem; margin-bottom: 0.8rem; }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.79rem; color: var(--text-muted); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  footer a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--mint); }
+
+  /* ── HAMBURGER ── */
+  .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .ham span { width: 22px; height: 2px; background: var(--text-dim); border-radius: 2px; }
+  @media (max-width: 680px) { .nav-links { display: none; } .ham { display: flex; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" onclick="showPage('home')">
+    <!-- FUN ROBOT LOGO -->
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- head body - rounded square -->
+      <rect x="5" y="9" width="26" height="20" rx="6" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+      <!-- antenna stem -->
+      <line x1="18" y1="9" x2="18" y2="4.5" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- antenna ball with glow -->
+      <circle cx="18" cy="3.4" r="2.2" fill="#5eead4" opacity="0.95"/>
+      <circle cx="18" cy="3.4" r="1.1" fill="#c7fffe" opacity="0.6"/>
+      <!-- ear bumps -->
+      <rect x="2" y="15" width="4" height="6" rx="2" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+      <rect x="30" y="15" width="4" height="6" rx="2" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+      <!-- left eye - rounded square visor style -->
+      <rect x="10" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.9"/>
+      <!-- left pupil -->
+      <circle cx="13" cy="19.5" r="1.8" fill="#5eead4" opacity="0.9"/>
+      <circle cx="13.7" cy="18.8" r="0.6" fill="white" opacity="0.7"/>
+      <!-- right eye -->
+      <rect x="20" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.9"/>
+      <circle cx="23" cy="19.5" r="1.8" fill="#5eead4" opacity="0.9"/>
+      <circle cx="23.7" cy="18.8" r="0.6" fill="white" opacity="0.7"/>
+      <!-- happy curved mouth -->
+      <path d="M12.5 25 Q18 28.5 23.5 25" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.85"/>
+      <!-- tiny cheek blush dots -->
+      <circle cx="8.5" cy="22" r="1.5" fill="#fb7185" opacity="0.25"/>
+      <circle cx="27.5" cy="22" r="1.5" fill="#fb7185" opacity="0.25"/>
+    </svg>
+
+    <div>
+      <div class="logo-wordmark">Intelli<span>Sec</span></div>
+      <span class="logo-tagline">AI · EFFICIENCY</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta">Get Started →</a></li>
+  </ul>
+
+  <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-inner">
+      <div class="chip"><div class="chip-dot"></div>Efficiency-as-a-Service for Small Business</div>
+
+      <h1>Helping you save time<br>while <em>doing more.</em></h1>
+
+      <p class="hero-sub">
+        IntelliSec brings practical AI automation to local realtors and small sales businesses — no tech skills needed, results guaranteed.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showPage('pricing')">View packages →</a>
+        <a href="#" class="btn-ghost" onclick="showPage('contact')">Schedule a free call</a>
+      </div>
+
+      <div class="hero-term">
+        <div class="term-bar">
+          <div class="tdot r"></div><div class="tdot y"></div><div class="tdot g"></div>
+          <span class="term-title">intellisec ~ efficiency-audit</span>
+        </div>
+        <div class="term-body">
+          <span style="display:block"><span class="tp">▸</span> <span class="tc">run audit --target your-business</span></span>
+          <span style="display:block"><span class="td">  scanning daily workflows...</span></span>
+          <span style="display:block"><span class="tok">  ✓ found 14.5 hrs/week recoverable time</span></span>
+          <span style="display:block"><span class="tok">  ✓ 6 automation opportunities identified</span></span>
+          <span style="display:block"><span class="tok">  ✓ estimated value: ~$2,800/mo saved</span></span>
+          <span style="display:block"><span class="tp">▸</span> <span class="tc">deploy --copilot --mode on</span></span>
+          <span style="display:block"><span class="tok">  ✓ AI co-pilot active. Let's go! 🚀</span></span>
+          <span style="display:block"><span class="tp">▸</span> <span class="cursor"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-label">what we do</p>
+    <h2>AI that actually works<br><em>for your business.</em></h2>
+    <p class="section-desc">We audit your workflows, build the automations, and stick around to keep everything humming.</p>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">🔍</div><h3>Workflow Audit</h3><p>We map your daily operations and pinpoint exactly where time is leaking — from repetitive emails to manual data entry.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>AI Implementation</h3><p>We build and deploy your automations — tested, tuned, and ready to use without any technical background required.</p></div>
+      <div class="card"><div class="card-icon">🤖</div><h3>Efficiency Co-Pilot</h3><p>Ongoing monthly support — your personal AI advisor keeping tools sharp and optimized as your business grows.</p></div>
+      <div class="card"><div class="card-icon">🏡</div><h3>Built for Realtors</h3><p>Lead follow-up, listing descriptions, showing schedules, client comms — we know your world inside out.</p></div>
+      <div class="card"><div class="card-icon">📈</div><h3>Sales Teams</h3><p>Outreach sequences, CRM hygiene, proposal drafts — AI handles the grind so your team can close more deals.</p></div>
+      <div class="card"><div class="card-icon">🛡️</div><h3>Money-Back Guarantee</h3><p>If you don't see measurable time savings within 30 days of going live, we refund you. No hoops, no questions.</p></div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section">
+    <p class="section-label">how it works</p>
+    <h2>Three steps to <em>saved hours.</em></h2>
+    <p class="section-desc">Simple process, fast turnaround, real results.</p>
+    <div class="grid-3">
+      <div class="card" style="text-align:center; padding-top:2.2rem;">
+        <div style="font-family:var(--mono);font-size:0.64rem;letter-spacing:0.12em;color:var(--mint);margin-bottom:0.8rem">STEP 01</div>
+        <div class="card-icon" style="margin:0 auto 1rem">🗺️</div>
+        <h3>Audit</h3>
+        <p>We get to know your workflows. What eats your time? What's repetitive? Where do things fall through the cracks?</p>
+      </div>
+      <div class="card" style="text-align:center; padding-top:2.2rem;">
+        <div style="font-family:var(--mono);font-size:0.64rem;letter-spacing:0.12em;color:var(--mint);margin-bottom:0.8rem">STEP 02</div>
+        <div class="card-icon" style="margin:0 auto 1rem">🔧</div>
+        <h3>Build</h3>
+        <p>We build your AI stack — tested and tuned for real-world use. No technical background required. You just use it.</p>
+      </div>
+      <div class="card" style="text-align:center; padding-top:2.2rem;">
+        <div style="font-family:var(--mono);font-size:0.64rem;letter-spacing:0.12em;color:var(--mint);margin-bottom:0.8rem">STEP 03</div>
+        <div class="card-icon" style="margin:0 auto 1rem">🚀</div>
+        <h3>Optimize</h3>
+        <p>We stick around. Monthly co-pilot support keeps tools sharp and ensures maximum ROI as you grow.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="about" class="page">
+  <div class="section" style="padding-top:4rem">
+    <p class="section-label">about us</p>
+    <h2>We're not here to<br><em>sell you software.</em></h2>
+    <div class="about-layout">
+      <div>
+        <p style="color:var(--text-dim);margin-bottom:1.4rem;line-height:1.8">IntelliSec Consulting was built for the business owner who knows AI matters but doesn't have time to figure it out. We're consultants, not vendors. We work <em style="color:var(--text)">with</em> you — not at you.</p>
+        <p style="color:var(--text-dim);margin-bottom:1.4rem;line-height:1.8">We specialize in small, results-driven businesses — realtors, sales pros, service entrepreneurs — who need real efficiency gains, not theoretical ones.</p>
+        <p style="color:var(--text-dim);margin-bottom:2rem;line-height:1.8">Audit first. Implement second. Support always. If it doesn't work, you don't pay. That's not marketing — it's policy.</p>
+        <a href="#" class="btn-primary" onclick="showPage('contact')">Let's talk →</a>
+        <div class="stat-grid">
+          <div class="stat-box"><span class="num">14+</span><span class="lbl">hrs saved / week avg</span></div>
+          <div class="stat-box"><span class="num">100%</span><span class="lbl">money-back guarantee</span></div>
+          <div class="stat-box"><span class="num">48hr</span><span class="lbl">audit turnaround</span></div>
+          <div class="stat-box"><span class="num">$0</span><span class="lbl">if it doesn't work</span></div>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-bar">intellisec / philosophy.ts</div>
+        <div class="code-body">
+          <span style="color:var(--text-muted)">1  </span><span class="kw">const</span> <span class="gr">mission</span> = {<br>
+          <span style="color:var(--text-muted)">2    </span><span class="fn">client</span>: <span class="str">"small business owner"</span>,<br>
+          <span style="color:var(--text-muted)">3    </span><span class="fn">goal</span>: <span class="str">"save time &amp; earn more"</span>,<br>
+          <span style="color:var(--text-muted)">4    </span><span class="fn">method</span>: <span class="str">"audit → build → support"</span>,<br>
+          <span style="color:var(--text-muted)">5    </span><span class="fn">techJargon</span>: <span class="nc">false</span>,<br>
+          <span style="color:var(--text-muted)">6    </span><span class="fn">guarantee</span>: <span class="nc">true</span>,<br>
+          <span style="color:var(--text-muted)">7    </span><span class="fn">weStickAround</span>: <span class="nc">true</span>,<br>
+          <span style="color:var(--text-muted)">8  }</span><br>
+          <span style="color:var(--text-muted)">9  </span><br>
+          <span style="color:var(--text-muted)">10 </span><span class="cm">// success = does your biz run better?</span><br>
+          <span style="color:var(--text-muted)">11 </span><br>
+          <span style="color:var(--text-muted)">12 </span><span class="kw">export default</span> <span class="fn">mission</span>;<br>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<div id="pricing" class="page">
+  <div class="section" style="padding-top:4rem">
+    <p class="section-label">pricing</p>
+    <h2>Clear pricing.<br><em>Guaranteed results.</em></h2>
+    <p class="section-desc">No hidden fees. No lock-in contracts. No results = no charge.</p>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <div class="p-tier">// starter</div>
+        <div class="p-price"><sup>$</sup>500</div>
+        <div class="p-freq">one-time · workflow audit</div>
+        <p class="p-desc">A deep dive into your operations. We map workflows, find the time sinks, and hand you a clear AI action plan.</p>
+        <ul class="p-list">
+          <li>Full workflow mapping session</li>
+          <li>Written efficiency report</li>
+          <li>AI tool recommendations</li>
+          <li>Priority implementation roadmap</li>
+          <li>30-min results walkthrough call</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="width:100%;justify-content:center" onclick="showPage('contact')">Book audit</a>
+      </div>
+
+      <div class="p-card featured">
+        <div class="p-pill">MOST POPULAR</div>
+        <div class="p-tier">// efficiency co-pilot</div>
+        <div class="p-price"><sup>$</sup>99</div>
+        <div class="p-freq">/ month · ongoing support</div>
+        <p class="p-desc">Your AI is never done improving. Monthly tune-ups, new automations, and expert access on demand.</p>
+        <ul class="p-list">
+          <li>Monthly workflow review</li>
+          <li>Continuous optimization</li>
+          <li>New automation builds</li>
+          <li>Priority email &amp; chat support</li>
+          <li>Industry-specific prompt library</li>
+          <li>Cancel anytime, no penalty</li>
+        </ul>
+        <a href="#" class="btn-primary" style="width:100%;justify-content:center" onclick="showPage('contact')">Start co-pilot →</a>
+      </div>
+
+      <div class="p-card">
+        <div class="p-tier">// professional</div>
+        <div class="p-price"><sup>$</sup>2k<span style="font-size:1rem;color:var(--text-dim)">+</span></div>
+        <div class="p-freq">one-time · custom implementation</div>
+        <p class="p-desc">We don't just advise — we build. Custom AI automations deployed and tested in your actual business.</p>
+        <ul class="p-list">
+          <li>Everything in Audit</li>
+          <li>Custom AI workflow builds</li>
+          <li>CRM &amp; tool integration</li>
+          <li>Team training session</li>
+          <li>30-day post-launch support</li>
+          <li>Results guarantee or full refund</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="width:100%;justify-content:center" onclick="showPage('contact')">Get a quote</a>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <strong>🛡️ 30-Day Money-Back Guarantee</strong>
+      <p>If you don't see measurable time savings within 30 days of going live, we refund you completely. No questions, no hoops — we mean it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="contact" class="page">
+  <div class="section" style="padding-top:4rem">
+    <p class="section-label">contact</p>
+    <h2>Let's talk about<br><em>your workflow.</em></h2>
+    <div class="contact-layout">
+      <div>
+        <p style="color:var(--text-dim);margin-bottom:2rem;line-height:1.8">No hard sell. Just a conversation about where your time goes and whether we can help get it back. First call is always free.</p>
+
+        <div class="c-info"><div class="c-icon">📧</div><div><h4>Email</h4><p>hello@intellisec.consulting</p></div></div>
+        <div class="c-info"><div class="c-icon">📞</div><div><h4>Phone</h4><p>Available upon scheduling</p></div></div>
+        <div class="c-info"><div class="c-icon">⏱️</div><div><h4>Response Time</h4><p>We reply within 24 hrs on business days</p></div></div>
+
+        <div style="margin-top:2.8rem;text-align:center">
+          <svg width="72" height="72" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45">
+            <rect x="5" y="9" width="26" height="20" rx="6" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+            <line x1="18" y1="9" x2="18" y2="4.5" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="18" cy="3.4" r="2.2" fill="#5eead4" opacity="0.95"/>
+            <rect x="2" y="15" width="4" height="6" rx="2" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+            <rect x="30" y="15" width="4" height="6" rx="2" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+            <rect x="10" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.9"/>
+            <circle cx="13" cy="19.5" r="1.8" fill="#5eead4" opacity="0.9"/>
+            <circle cx="13.7" cy="18.8" r="0.6" fill="white" opacity="0.7"/>
+            <rect x="20" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.9"/>
+            <circle cx="23" cy="19.5" r="1.8" fill="#5eead4" opacity="0.9"/>
+            <circle cx="23.7" cy="18.8" r="0.6" fill="white" opacity="0.7"/>
+            <path d="M12.5 25 Q18 28.5 23.5 25" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <circle cx="8.5" cy="22" r="1.5" fill="#fb7185" opacity="0.25"/>
+            <circle cx="27.5" cy="22" r="1.5" fill="#fb7185" opacity="0.25"/>
+          </svg>
+          <p style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted);margin-top:0.5rem">we're friendly, promise 👋</p>
+        </div>
+      </div>
+
+      <form class="form-wrap" onsubmit="handleForm(event)">
+        <div class="row2">
+          <div class="fg"><label>First name</label><input type="text" placeholder="Jane" required></div>
+          <div class="fg"><label>Last name</label><input type="text" placeholder="Smith" required></div>
+        </div>
+        <div class="fg"><label>Email address</label><input type="email" placeholder="jane@yourbusiness.com" required></div>
+        <div class="fg">
+          <label>Business type</label>
+          <select>
+            <option value="">Select your industry…</option>
+            <option>Real Estate / Realtor</option>
+            <option>Sales Team / Agency</option>
+            <option>Property Management</option>
+            <option>Insurance</option>
+            <option>Other Small Business</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>I'm interested in</label>
+          <select>
+            <option value="">What are you looking for?</option>
+            <option>Workflow Audit ($500)</option>
+            <option>AI Implementation ($2k+)</option>
+            <option>Efficiency Co-Pilot ($99/mo)</option>
+            <option>Not sure yet — just exploring</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tell us about your biggest time drains</label><textarea placeholder="e.g. I spend 3 hours a day answering the same client emails…"></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send message →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PRIVACY ═══════════ -->
+<div id="privacy" class="page">
+  <div class="legal-wrap">
+    <p class="section-label">legal</p>
+    <h2>Privacy <em>Policy</em></h2>
+    <p class="legal-date">Effective Date: February 2026</p>
+    <h3>1. Information We Collect</h3>
+    <p>We collect information you provide directly — name, email, and business details — when you submit our contact form, book a consultation, or engage our services.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>We use your information solely to respond to inquiries, deliver consulting services, and send relevant service updates (you can opt out at any time).</p>
+    <h3>3. Data Sharing</h3>
+    <p>We do not sell, rent, or share your personal information with third parties for marketing. We may share data with trusted service providers strictly to operate our services.</p>
+    <h3>4. Data Security</h3>
+    <p>We use industry-standard security practices to protect your information. No system is 100% secure, but we take reasonable precautions to safeguard your data.</p>
+    <h3>5. Cookies</h3>
+    <p>This website may use basic cookies to improve your experience. No tracking or advertising cookies are used without your consent.</p>
+    <h3>6. Your Rights</h3>
+    <p>You may request access to, correction of, or deletion of your data at any time by emailing hello@intellisec.consulting.</p>
+    <h3>7. Contact</h3>
+    <p>Questions? Email us: hello@intellisec.consulting</p>
+  </div>
+</div>
+
+<!-- ═══════════ AI DISCLOSURE ═══════════ -->
+<div id="ai-disclosure" class="page">
+  <div class="legal-wrap">
+    <p class="section-label">transparency</p>
+    <h2>AI <em>Disclosure</em></h2>
+    <p class="legal-date">Effective Date: February 2026</p>
+    <p>At IntelliSec Consulting, AI is core to what we do — and we believe in being fully transparent about how it's used, in our own business and in the solutions we build for you.</p>
+    <h3>AI in Our Own Operations</h3>
+    <p>We use AI tools — including large language models, automation platforms, and workflow tools — to run our own business efficiently. All AI-generated content delivered to clients is reviewed and approved by a human consultant before delivery.</p>
+    <h3>AI in Client Deliverables</h3>
+    <p>The automations we build for clients may include:</p>
+    <ul>
+      <li>Large language model integrations (e.g., OpenAI, Anthropic Claude, Google Gemini)</li>
+      <li>Workflow automation platforms (e.g., n8n, Zapier, Make)</li>
+      <li>AI-assisted writing, scheduling, and CRM tools</li>
+    </ul>
+    <p>We will always clearly explain which tools are used and how they handle your data.</p>
+    <h3>Data &amp; Privacy in AI Tools</h3>
+    <p>We select platforms with strong privacy policies and — where possible — configurations that prevent your data from being used for model training. Data handling is discussed in full during your consultation.</p>
+    <h3>Limitations of AI</h3>
+    <p>AI is powerful but not perfect. Every implementation includes human oversight checkpoints and clear documentation of where AI operates autonomously vs. assisting a human decision.</p>
+    <h3>Our Commitment</h3>
+    <p>We will never deploy AI in your business without your informed consent. You own your workflows, your data, and your results.</p>
+    <h3>Questions?</h3>
+    <p>Reach us anytime: hello@intellisec.consulting</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:0.6rem">
+    <svg width="20" height="20" viewBox="0 0 36 36" fill="none" style="opacity:0.6">
+      <rect x="5" y="9" width="26" height="20" rx="6" fill="#1b2230" stroke="#2d3a4a" stroke-width="1.2"/>
+      <line x1="18" y1="9" x2="18" y2="4.5" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="18" cy="3.4" r="2.2" fill="#5eead4" opacity="0.9"/>
+      <rect x="10" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.8"/>
+      <circle cx="13" cy="19.5" r="1.8" fill="#5eead4" opacity="0.85"/>
+      <rect x="20" y="16.5" width="6" height="6" rx="2.2" fill="#132824" stroke="#5eead4" stroke-width="0.8"/>
+      <circle cx="23" cy="19.5" r="1.8" fill="#5eead4" opacity="0.85"/>
+      <path d="M12.5 25 Q18 28.5 23.5 25" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+    </svg>
+    <span>IntelliSec Consulting &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; AI Efficiency for Small Business</span>
+  </div>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('pricing')">Pricing</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+    <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+    <a href="#" onclick="showPage('ai-disclosure')">AI Disclosure</a>
+  </div>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const t = document.getElementById(id);
+    if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    document.querySelector('.nav-links').style.display = '';
+  }
+
+  function toggleMenu() {
+    const nl = document.querySelector('.nav-links');
+    if (nl.style.display === 'flex') {
+      nl.style.display = '';
+    } else {
+      Object.assign(nl.style, { display:'flex', flexDirection:'column', position:'absolute', top:'62px', left:'0', right:'0', background:'var(--bg2)', padding:'1rem 2rem 2rem', borderBottom:'1px solid var(--border)', zIndex:'800' });
+    }
+  }
+
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = "✓ Sent! We'll be in touch soon.";
+    btn.style.background = '#22c55e';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = 'Send message →'; btn.style.background = ''; btn.disabled = false; e.target.reset(); }, 4000);
+  }
+</script>
+</body>
+</html>
